@@ -38,7 +38,12 @@ export function NetworkMap({
         <SimulationTag label="Map Placeholder · Simulation" />
       </header>
 
-      <div className={cn("relative w-full bg-background grid-canvas", compact ? "h-[320px]" : "h-[440px]")}>
+      <div
+        className={cn(
+          "relative w-full flex-1 bg-background grid-canvas",
+          compact ? "min-h-[320px]" : "min-h-[440px]",
+        )}
+      >
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
           {mapRoutes.map((r) => {
             const a = node(r.from);
