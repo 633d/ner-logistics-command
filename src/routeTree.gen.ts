@@ -10,15 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as DeliveriesRouteImport } from './routes/deliveries'
 import { Route as DisruptionsRouteImport } from './routes/disruptions'
+import { Route as FieldReportsRouteImport } from './routes/field-reports'
 import { Route as LiveOperationsRouteImport } from './routes/live-operations'
 import { Route as RouteIntelligenceRouteImport } from './routes/route-intelligence'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeliveriesRoute = DeliveriesRouteImport.update({
@@ -31,6 +39,11 @@ const DisruptionsRoute = DisruptionsRouteImport.update({
   path: '/disruptions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FieldReportsRoute = FieldReportsRouteImport.update({
+  id: '/field-reports',
+  path: '/field-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LiveOperationsRoute = LiveOperationsRouteImport.update({
   id: '/live-operations',
   path: '/live-operations',
@@ -41,6 +54,11 @@ const RouteIntelligenceRoute = RouteIntelligenceRouteImport.update({
   path: '/route-intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VehiclesRoute = VehiclesRouteImport.update({
   id: '/vehicles',
   path: '/vehicles',
@@ -49,62 +67,83 @@ const VehiclesRoute = VehiclesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/deliveries': typeof DeliveriesRoute
   '/disruptions': typeof DisruptionsRoute
+  '/field-reports': typeof FieldReportsRoute
   '/live-operations': typeof LiveOperationsRoute
   '/route-intelligence': typeof RouteIntelligenceRoute
+  '/settings': typeof SettingsRoute
   '/vehicles': typeof VehiclesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/deliveries': typeof DeliveriesRoute
   '/disruptions': typeof DisruptionsRoute
+  '/field-reports': typeof FieldReportsRoute
   '/live-operations': typeof LiveOperationsRoute
   '/route-intelligence': typeof RouteIntelligenceRoute
+  '/settings': typeof SettingsRoute
   '/vehicles': typeof VehiclesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/deliveries': typeof DeliveriesRoute
   '/disruptions': typeof DisruptionsRoute
+  '/field-reports': typeof FieldReportsRoute
   '/live-operations': typeof LiveOperationsRoute
   '/route-intelligence': typeof RouteIntelligenceRoute
+  '/settings': typeof SettingsRoute
   '/vehicles': typeof VehiclesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/analytics'
     | '/deliveries'
     | '/disruptions'
+    | '/field-reports'
     | '/live-operations'
     | '/route-intelligence'
+    | '/settings'
     | '/vehicles'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/analytics'
     | '/deliveries'
     | '/disruptions'
+    | '/field-reports'
     | '/live-operations'
     | '/route-intelligence'
+    | '/settings'
     | '/vehicles'
   id:
     | '__root__'
     | '/'
+    | '/analytics'
     | '/deliveries'
     | '/disruptions'
+    | '/field-reports'
     | '/live-operations'
     | '/route-intelligence'
+    | '/settings'
     | '/vehicles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
   DeliveriesRoute: typeof DeliveriesRoute
   DisruptionsRoute: typeof DisruptionsRoute
+  FieldReportsRoute: typeof FieldReportsRoute
   LiveOperationsRoute: typeof LiveOperationsRoute
   RouteIntelligenceRoute: typeof RouteIntelligenceRoute
+  SettingsRoute: typeof SettingsRoute
   VehiclesRoute: typeof VehiclesRoute
 }
 
@@ -115,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deliveries': {
@@ -131,6 +177,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisruptionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/field-reports': {
+      id: '/field-reports'
+      path: '/field-reports'
+      fullPath: '/field-reports'
+      preLoaderRoute: typeof FieldReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/live-operations': {
       id: '/live-operations'
       path: '/live-operations'
@@ -145,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RouteIntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vehicles': {
       id: '/vehicles'
       path: '/vehicles'
@@ -157,10 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
   DeliveriesRoute: DeliveriesRoute,
   DisruptionsRoute: DisruptionsRoute,
+  FieldReportsRoute: FieldReportsRoute,
   LiveOperationsRoute: LiveOperationsRoute,
   RouteIntelligenceRoute: RouteIntelligenceRoute,
+  SettingsRoute: SettingsRoute,
   VehiclesRoute: VehiclesRoute,
 }
 export const routeTree = rootRouteImport
